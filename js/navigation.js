@@ -46,6 +46,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  var publicationFilter = document.querySelector('[data-publication-filter]');
+  var publicationControls = document.querySelector('[data-publication-controls]');
+  if (publicationFilter && publicationControls) {
+    function filterPublications() {
+      var selected = publicationFilter.value;
+      document.querySelectorAll('.pub-year-block').forEach(function (group) {
+        var visible = 0;
+        group.querySelectorAll('[data-publication-type]').forEach(function (entry) {
+          var show = selected === 'all' || entry.getAttribute('data-publication-type') === selected;
+          entry.hidden = !show;
+          entry.classList.toggle('pub-entry-separated', show && visible > 0);
+          if (show) visible += 1;
+        });
+        group.hidden = visible === 0;
+      });
+    }
+    publicationFilter.addEventListener('change', filterPublications);
+    filterPublications();
+    publicationControls.hidden = false;
+  }
+
   var toggle = document.querySelector('[data-menu-toggle]');
   var panel = document.querySelector('[data-mobile-nav]');
   if (!toggle || !panel) return;

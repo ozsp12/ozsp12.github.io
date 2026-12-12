@@ -187,16 +187,40 @@ def format_authors(authors: list[str], lang: str) -> str:
 
 def render_publications(lang: str) -> str:
     entries = read_json(DATA / "publications.json")
+    labels = {
+        "en": {"all": "All publications", "journal": "Journal articles",
+               "proceedings": "Conference proceedings", "preprint": "Preprints",
+               "book": "Books", "thesis": "Theses and dissertations",
+               "filter": "Publication type", "profile": "More preprints on SSRN",
+               "code": "Code and reproducibility", "supplementary": "Supplementary material",
+               "repository": "Institutional repository"},
+        "pt": {"all": "Todas as publicações", "journal": "Artigos em periódicos",
+               "proceedings": "Trabalhos em anais", "preprint": "Preprints",
+               "book": "Livros", "thesis": "Teses e dissertações",
+               "filter": "Tipo de publicação", "profile": "Mais preprints no SSRN",
+               "code": "Código e reprodutibilidade", "supplementary": "Material suplementar",
+               "repository": "Repositório institucional"},
+    }[lang]
+    categories = ("journal", "proceedings", "preprint", "book", "thesis")
     by_year: dict[int, list[dict]] = defaultdict(list)
     for entry in entries:
+        if entry.get("category") not in categories:
+            raise ValueError(f'Invalid publication category: {entry["title"]}')
         by_year[int(entry["year"])].append(entry)
-    blocks: list[str] = []
+    blocks = [
+        '<div class="pub-filter" data-publication-controls="" hidden>',
+        f'<label for="publication-filter">{labels["filter"]}</label>',
+        '<select id="publication-filter" data-publication-filter="">',
+    ]
+    for category in ("all", *categories):
+        blocks.append(f'<option value="{category}">{labels[category]}</option>')
+    blocks.extend(["</select>", "</div>"])
     for year in sorted(by_year, reverse=True):
         blocks.append('<div class="pub-year-block">')
         blocks.append(f'<h2 class="block-title">{year}</h2>')
         for index, entry in enumerate(by_year[year]):
             classes = "pub-entry" if index == 0 else "pub-entry pub-entry-separated"
-            blocks.append(f'<div class="{classes}">')
+            blocks.append(f'<div class="{classes}" data-publication-type="{entry["category"]}">')
             blocks.append(f'<h3 class="sub-title">{html.escape(entry["title"])}</h3>')
             author_line = format_authors(entry["authors"], lang)
             note = entry.get("author_note", {}).get(lang)
@@ -204,24 +228,26 @@ def render_publications(lang: str) -> str:
                 author_line = f"{author_line}, {note}"
             blocks.append(f'<p class="pub-meta">{html.escape(author_line)}.</p>')
             blocks.append(f'<p class="pub-meta">{html.escape(entry["venue"][lang])}</p>')
-            for key, label in (("doi", "DOI"), ("arxiv", "arXiv")):
+            for key, label in (("doi", "DOI"), ("arxiv", "arXiv"),
+                               ("repository", labels["repository"]),
+                               ("code", labels["code"]), ("supplementary", labels["supplementary"])):
                 url = entry.get(key)
                 if url:
+                    link_text = ("GitHub" if key == "code" else
+                                 ("Consultar" if lang == "pt" else "View materials") if key == "supplementary"
+                                 else url)
                     blocks.append(
-                        f'<p class="pub-link-line"><strong>{label}:</strong> '
-                        f'<a href="{html.escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">{html.escape(url)}</a></p>'
+                        f'<p class="pub-link-line"><strong>{html.escape(label)}:</strong> '
+                        f'<a href="{html.escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">{html.escape(link_text)}</a></p>'
                     )
-            if entry.get("repository"):
-                label = "Repositório institucional" if lang == "pt" else "Institutional repository"
-                url = entry["repository"]
-                blocks.append(
-                    f'<p class="pub-link-line"><strong>{label}:</strong> '
-                    f'<a href="{html.escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">{html.escape(url)}</a></p>'
-                )
             if entry.get("isbn"):
                 blocks.append(f'<p class="pub-meta"><strong>ISBN:</strong> {html.escape(entry["isbn"])}</p>')
             blocks.append("</div>")
         blocks.append("</div>")
+    blocks.append(
+        '<p class="pub-link-line"><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100" '
+        f'rel="noopener noreferrer" target="_blank">{labels["profile"]}</a></p>'
+    )
     return "\n".join(blocks)
 
 

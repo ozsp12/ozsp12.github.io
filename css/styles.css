@@ -450,3 +450,12 @@ main { display: block; }
   .footer-copy { text-align: center; }
   .footer-reference-inner .footer-links { justify-content: center; }
 }
+
+/* Publication type filter; use the shared light/dark palette. */
+.pub-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 24px; }
+.pub-filter[hidden], .pub-year-block[hidden], .pub-entry[hidden] { display: none; }
+.pub-filter label { font-size: 13.5px; color: var(--text-muted); }
+.pub-filter select {
+  max-width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 4px;
+  font: 500 13.5px var(--sans); color: var(--text); background: var(--bg);
+}
