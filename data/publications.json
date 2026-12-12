@@ -33,6 +33,71 @@
   },
   {
     "year": 2026,
+    "title": "A Gentle Introduction to the Riemann Hypothesis and Its Dirichlet Generalization: From Counting Primes to Current Research",
+    "authors": [
+      "O. L. Santos-Pereira"
+    ],
+    "venue": {
+      "en": "SSRN (2026).",
+      "pt": "SSRN (2026)."
+    },
+    "doi": "https://doi.org/10.2139/ssrn.7771938",
+    "category": "preprint"
+  },
+  {
+    "year": 2026,
+    "title": "A Tenth-Degree Polynomial Equation: Factorization, Roots of Unity, and Cyclotomic Polynomials",
+    "authors": [
+      "O. L. Santos-Pereira"
+    ],
+    "venue": {
+      "en": "SSRN (2026).",
+      "pt": "SSRN (2026)."
+    },
+    "doi": "https://doi.org/10.2139/ssrn.7604359",
+    "category": "preprint"
+  },
+  {
+    "year": 2026,
+    "title": "Characteristics, Causality, and Lorentz Boosts The One-Dimensional Wave Equation",
+    "authors": [
+      "O. L. Santos-Pereira"
+    ],
+    "venue": {
+      "en": "SSRN (2026).",
+      "pt": "SSRN (2026)."
+    },
+    "doi": "https://doi.org/10.2139/ssrn.7751281",
+    "category": "preprint"
+  },
+  {
+    "year": 2026,
+    "title": "Flows, Conservation Laws, and Spectral Methods: Selected Results in Partial Differential Equations",
+    "authors": [
+      "O. L. Santos-Pereira"
+    ],
+    "venue": {
+      "en": "SSRN (2026).",
+      "pt": "SSRN (2026)."
+    },
+    "doi": "https://doi.org/10.2139/ssrn.7751284",
+    "category": "preprint"
+  },
+  {
+    "year": 2026,
+    "title": "Stereographic Projection and Conformal Models of Constant-curvature Geometry",
+    "authors": [
+      "O. L. Santos-Pereira"
+    ],
+    "venue": {
+      "en": "SSRN (2026).",
+      "pt": "SSRN (2026)."
+    },
+    "doi": "https://doi.org/10.2139/ssrn.7758458",
+    "category": "preprint"
+  },
+  {
+    "year": 2026,
     "title": "A Correspondence Between Centripetal Acceleration and the Power of a Point Theorem in Plane Geometry",
     "authors": [
       "O. L. Santos-Pereira"
@@ -128,7 +193,8 @@
       "pt": "Tese de doutorado, Universidade Federal do Rio de Janeiro (2025)."
     },
     "arxiv": "https://arxiv.org/abs/2508.20348",
-    "category": "thesis"
+    "category": "thesis",
+    "repository": "https://hdl.handle.net/11422/29453"
   },
   {
     "year": 2023,
@@ -157,7 +223,8 @@
       "pt": "Dissertação de MBA, ESALQ, Universidade de São Paulo (2023)."
     },
     "category": "thesis",
-    "code": "https://github.com/ozsp12/mba_usp_esalq"
+    "code": "https://github.com/ozsp12/mba_usp_esalq",
+    "fulltext": "https://github.com/ozsp12/mba_usp_esalq/blob/main/thesis/tcc_mba_usp_esalq_ds_osvaldo_pereira_20230725.pdf"
   },
   {
     "year": 2021,
@@ -255,14 +322,14 @@
     "category": "book"
   },
   {
-    "year": 2009,
+    "year": 2010,
     "title": "Estudo Comparativo das Respostas de Monitores de Rn-222 que Utilizam o CR-39 como Detector de Traços de Partículas Alfa",
     "authors": [
       "O. L. S. Pereira"
     ],
     "venue": {
-      "en": "MSc dissertation, Universidade Estadual de Campinas (2009).",
-      "pt": "Dissertação de mestrado, Universidade Estadual de Campinas (2009)."
+      "en": "MSc dissertation, Universidade Estadual de Campinas (2010).",
+      "pt": "Dissertação de mestrado, Universidade Estadual de Campinas (2010)."
     },
     "doi": "https://doi.org/10.47749/T/UNICAMP.2010.477652",
     "repository": "https://repositorio.unicamp.br/acervo/detalhe/477652",

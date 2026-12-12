@@ -191,15 +191,15 @@ def render_publications(lang: str) -> str:
         "en": {"all": "All publications", "journal": "Journal articles",
                "proceedings": "Conference proceedings", "preprint": "Preprints",
                "book": "Books", "thesis": "Theses and dissertations",
-               "filter": "Publication type", "profile": "More preprints on SSRN",
+               "filter": "Publication type", "profile": "View research outputs on ORCID",
                "code": "Code and reproducibility", "supplementary": "Supplementary material",
-               "repository": "Institutional repository"},
+               "repository": "Institutional repository", "fulltext": "Full text"},
         "pt": {"all": "Todas as publicações", "journal": "Artigos em periódicos",
                "proceedings": "Trabalhos em anais", "preprint": "Preprints",
                "book": "Livros", "thesis": "Teses e dissertações",
-               "filter": "Tipo de publicação", "profile": "Mais preprints no SSRN",
+               "filter": "Tipo de publicação", "profile": "Consultar produção científica no ORCID",
                "code": "Código e reprodutibilidade", "supplementary": "Material suplementar",
-               "repository": "Repositório institucional"},
+               "repository": "Repositório institucional", "fulltext": "Texto integral"},
     }[lang]
     categories = ("journal", "proceedings", "preprint", "book", "thesis")
     by_year: dict[int, list[dict]] = defaultdict(list)
@@ -230,12 +230,13 @@ def render_publications(lang: str) -> str:
             blocks.append(f'<p class="pub-meta">{html.escape(entry["venue"][lang])}</p>')
             for key, label in (("doi", "DOI"), ("arxiv", "arXiv"),
                                ("repository", labels["repository"]),
-                               ("code", labels["code"]), ("supplementary", labels["supplementary"])):
+                               ("code", labels["code"]), ("supplementary", labels["supplementary"]),
+                               ("fulltext", labels["fulltext"])):
                 url = entry.get(key)
                 if url:
                     link_text = ("GitHub" if key == "code" else
                                  ("Consultar" if lang == "pt" else "View materials") if key == "supplementary"
-                                 else url)
+                                 else "PDF" if key == "fulltext" else url)
                     blocks.append(
                         f'<p class="pub-link-line"><strong>{html.escape(label)}:</strong> '
                         f'<a href="{html.escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">{html.escape(link_text)}</a></p>'
@@ -245,7 +246,7 @@ def render_publications(lang: str) -> str:
             blocks.append("</div>")
         blocks.append("</div>")
     blocks.append(
-        '<p class="pub-link-line"><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100" '
+        '<p class="pub-link-line"><a href="https://orcid.org/0000-0003-2231-517X" '
         f'rel="noopener noreferrer" target="_blank">{labels["profile"]}</a></p>'
     )
     return "\n".join(blocks)
