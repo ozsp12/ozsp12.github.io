@@ -459,3 +459,49 @@ main { display: block; }
   max-width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 4px;
   font: 500 13.5px var(--sans); color: var(--text); background: var(--bg);
 }
+
+/* Compact, expandable simulation catalogue. */
+.simulation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 260px));
+  gap: 18px;
+  align-items: start;
+}
+.simulation-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.simulation-cover {
+  display: block;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.simulation-cover img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 10px;
+}
+.simulation-body { padding: 13px 14px 15px; }
+.simulation-title {
+  margin: 0 0 7px;
+  font: 600 17px/1.25 var(--serif);
+}
+.simulation-title a { color: var(--text); }
+.simulation-description {
+  margin: 0 0 10px;
+  font: 400 13px/1.5 var(--sans);
+  color: var(--text-muted);
+}
+.simulation-links {
+  margin: 0;
+  font: 400 12px/1.5 var(--sans);
+  color: var(--text-muted);
+}
+.simulation-links a { color: var(--accent); }
+.simulation-cover:focus-visible { outline-offset: -3px; }
