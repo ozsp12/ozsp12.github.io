@@ -20,6 +20,8 @@ ESSENTIAL_FILES = [
     "en/about/index.html",
     "pt/teaching/index.html",
     "en/teaching/index.html",
+    "pt/simulations/index.html",
+    "en/simulations/index.html",
     "pt/research/index.html",
     "en/research/index.html",
     "pt/publications/index.html",
@@ -54,6 +56,7 @@ EXPECTED_PAGE_PATHS = {
     "about": "/about/",
     "teaching": "/teaching/",
     "research": "/research/",
+    "simulations": "/simulations/",
     "publications": "/publications/",
     "repos": "/repos/",
     "contact": "/contact/",
@@ -309,6 +312,9 @@ class Validation:
                 a for a in parser.anchors
                 if "nav-link" in a.get("class", "").split()
             ]
+
+            if sum(a.get("href") == f"/{language}/simulations/" for a in nav_links) != 2:
+                self.fail(f"{relative}: Simulations must appear in both navigation menus")
 
             if any(a.get("href") == repos_href for a in nav_links):
                 self.fail(f"{relative}: Code must remain outside primary navigation")

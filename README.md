@@ -4,7 +4,7 @@ Bilingual personal and academic website published with GitHub Pages: https://ozs
 
 The site is static and generated deterministically from shared templates and structured data. The root URL (`/`) serves the canonical English homepage directly; `/en/` is preserved as the explicit English route and canonicalizes to `/`, while `/pt/` contains the Portuguese version.
 
-The primary navigation is intentionally compact: Home, Research, Publications, Teaching, and About. Public code remains available through GitHub and the secondary repository index linked from About.
+The primary navigation is intentionally compact: Home, Research, Publications, Teaching, Simulations, and About. Public code remains available through GitHub and the secondary repository index linked from About.
 
 ## Structure
 
@@ -30,7 +30,7 @@ ozsp12.github.io/
     └── validate-integrations.yml # scheduled external-integration checks
 ```
 
-Generated pages should be updated through `templates/` and `data/`, then regenerated with the build script rather than maintained independently. Research uses the same restrained, text-first editorial structure as Teaching, without decorative card media.
+Generated pages should be updated through `templates/` and `data/`, then regenerated with the build script rather than maintained independently. Research and Simulations use the same restrained, text-first editorial structure as Teaching. Simulations links to independently maintained interactive research and teaching resources.
 
 ## Maintenance
 

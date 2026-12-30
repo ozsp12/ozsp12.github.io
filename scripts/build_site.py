@@ -25,13 +25,14 @@ ROOT_OUTPUT = ROOT / "index.html"
 SITEMAP_OUTPUT = ROOT / "sitemap.xml"
 ROBOTS_OUTPUT = ROOT / "robots.txt"
 
-PAGE_KEYS = ("home", "about", "teaching", "research", "publications", "repos", "contact")
+PAGE_KEYS = ("home", "about", "teaching", "research", "publications", "simulations", "repos", "contact")
 PAGE_PATHS = {
     "home": "index.html",
     "about": "about/index.html",
     "teaching": "teaching/index.html",
     "research": "research/index.html",
     "publications": "publications/index.html",
+    "simulations": "simulations/index.html",
     "repos": "repos/index.html",
     "contact": "contact/index.html",
 }
@@ -41,6 +42,7 @@ NAVIGATION = (
     ("research", {"pt": "Pesquisa", "en": "Research"}),
     ("publications", {"pt": "Publicações", "en": "Publications"}),
     ("teaching", {"pt": "Ensino", "en": "Teaching"}),
+    ("simulations", {"pt": "Simulações", "en": "Simulations"}),
     ("about", {"pt": "Sobre", "en": "About"}),
 )
 
